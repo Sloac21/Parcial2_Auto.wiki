@@ -1,4 +1,4 @@
-# 🏗️ Task 3: Prototipo Funcional / Maqueta
+# 🏗️ Prototipo Funcional / Maqueta
 
 ## 🛠️ Montaje Físico
 Descripción de la maqueta implementada.
