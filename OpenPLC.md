@@ -1,17 +1,89 @@
 # ⚡ Validación en OpenPLC
 
 ## 🔍 Introducción a OpenPLC
-Uso de la plataforma para ejecutar la lógica en hardware real.
+En openplc se replico el mismo programa ladder desarrollado inicialmente en codesys. el objetivo era comprobar que la logica funcionara de manera equivalente en un entorno abierto y que los contadores se pudieran enlazar a variables externas para despues usarlas en otras aplicaciones.
 
-## 🔌 Conexión con Hardware Real
-### Entradas
-Sensores de tamaño y detección de cajas.
+## 🛠️ Diagrama ladder
+el diagrama en openplc incluye tres bloques de conteo para cada tipo de caja (grande, mediana y pequeña). cada bloque se activa con la señal de su sensor y con la condicion de que el sistema este en marcha (power). los contadores son de tipo **CTU** (count up), lo que significa que cada vez que se detecta una caja el valor del contador aumenta en uno.  
+- el bloque **CTUG** se usa para las cajas grandes con el sensor G  
+- el bloque **CTUM** se usa para las cajas medianas con el sensor M  
+- el bloque **CTUP** se usa para las cajas pequeñas con el sensor P  
 
-### Salidas
-Motores, pistones y pilotos de señalización.
+tambien se incluyo una señal de reset general (ResetC) que permite reiniciar los contadores a su valor inicial cuando sea necesario. la programacion usa una variable entera inicial (InitialValue) que define desde que valor arranca el conteo.
 
-## 🛠️ Procedimiento de Validación
-Pruebas en prototipo físico con OpenPLC.
+## 🔌 Tabla de variables
+las variables configuradas en openplc permiten relacionar las entradas y salidas con las direcciones internas. en la tabla se definieron las siguientes:
+
+| #  | Name       | Class   | Type | Location  | Initial Value | Descripcion                              |
+|----|-----------|---------|------|-----------|---------------|------------------------------------------|
+| 1  | CTUG      | Local   | CTU  | -         | -             | contador cajas grandes                   |
+| 2  | CTUM      | Local   | CTU  | -         | -             | contador cajas medianas                  |
+| 3  | CTUP      | Local   | CTU  | -         | -             | contador cajas pequeñas                  |
+| 4  | Start     | Local   | BOOL | %IX0.0    | -             | boton de inicio                          |
+| 5  | Power     | Local   | BOOL | %QX0.0    | -             | estado del sistema                       |
+| 6  | SensorG   | Local   | BOOL | %IX0.1    | -             | sensor para cajas grandes                |
+| 7  | SensorM   | Local   | BOOL | %IX0.2    | -             | sensor para cajas medianas               |
+| 8  | SensorP   | Local   | BOOL | %IX0.3    | -             | sensor para cajas pequeñas               |
+| 9  | ResetC    | Local   | BOOL | -         | -             | reset de contadores                      |
+| 10 | SolG      | Local   | BOOL | %QX0.1    | -             | salida asociada a cajas grandes          |
+| 11 | SolM      | Local   | BOOL | %QX0.2    | -             | salida asociada a cajas medianas         |
+| 12 | CTG       | External| INT  | -         | -             | valor de conteo cajas grandes (externo)  |
+| 13 | CTM       | External| INT  | -         | -             | valor de conteo cajas medianas (externo) |
+| 14 | CTP       | External| INT  | -         | -             | valor de conteo cajas pequeñas (externo) |
+| 15 | InitialValue | Local| INT  | -         | 25            | valor inicial de los contadores          |
+
+esta tabla asegura que cada sensor y cada actuador tenga una direccion definida y que los contadores puedan exportarse como variables externas para otras aplicaciones.
+
+## ⚡ Codigo asociado
+openplc permite usar un sketch de arduino para mostrar valores externos. en este caso se utilizo un lcd i2c para visualizar los contadores CTG, CTM y CTP. el codigo se integra dentro del entorno de openplc y se ejecuta en cada ciclo de escaneo.  
+
+```cpp
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+
+// LCD config (change 0x27 if your I2C address is different)
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+// These variables come from OpenPLC (external INTs)
+int CTG;
+int CTM;
+int CTP;
+
+unsigned long lastUpdate = 0;
+const unsigned long updateInterval = 500;
+
+void sketch_setup()
+{
+  lcd.init();
+  lcd.backlight();
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print("Bienvenido");
+  delay(1000);
+  lcd.clear();
+}
+
+void sketch_loop()
+{
+  unsigned long now = millis();
+
+  if (now - lastUpdate >= updateInterval)
+  {
+    lastUpdate = now;
+
+    lcd.clear();
+
+    lcd.setCursor(0, 0);
+    lcd.print("G:");
+    lcd.print(CTG);
+    lcd.print("  M:");
+    lcd.print(CTM);
+
+    lcd.setCursor(0, 1);
+    lcd.print("P:");
+    lcd.print(CTP);
+  }
+}
 
 ## 📑 Evidencias
 - Esquemas de conexión eléctrica.
