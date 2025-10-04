@@ -84,7 +84,8 @@ void sketch_loop()
     lcd.print(CTP);
   }
 }
+---
 
-### 📑 Evidencias
+## 📑 Evidencias
 - Esquemas de conexión eléctrica.
 - Resultados de validación en fotos/capturas.
