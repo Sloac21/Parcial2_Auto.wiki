@@ -1,4 +1,4 @@
-# ⚡ Validación en OpenPLC
+# Validación en OpenPLC
 
 ## 🔍 Introducción a OpenPLC
 En openplc se replico el mismo programa ladder desarrollado inicialmente en codesys. el objetivo era comprobar que la logica funcionara de manera equivalente en un entorno abierto y que los contadores se pudieran enlazar a variables externas para despues usarlas en otras aplicaciones.
@@ -9,7 +9,7 @@ el diagrama en openplc incluye tres bloques de conteo para cada tipo de caja (gr
 - el bloque **CTUM** se usa para las cajas medianas con el sensor M  
 - el bloque **CTUP** se usa para las cajas pequeñas con el sensor P  
 
-tambien se incluyo una señal de reset general (ResetC) que permite reiniciar los contadores a su valor inicial cuando sea necesario. la programacion usa una variable entera inicial (InitialValue) que define desde que valor arranca el conteo.
+Tambien se incluyo una señal de reset general (ResetC) que permite reiniciar los contadores a su valor inicial cuando sea necesario. la programacion usa una variable entera inicial (InitialValue) que define desde que valor arranca el conteo.
 
 ## 🔌 Tabla de variables
 las variables configuradas en openplc permiten relacionar las entradas y salidas con las direcciones internas. en la tabla se definieron las siguientes:
@@ -32,7 +32,7 @@ las variables configuradas en openplc permiten relacionar las entradas y salidas
 | 14 | CTP       | External| INT  | -         | -             | valor de conteo cajas pequeñas (externo) |
 | 15 | InitialValue | Local| INT  | -         | 25            | valor inicial de los contadores          |
 
-esta tabla asegura que cada sensor y cada actuador tenga una direccion definida y que los contadores puedan exportarse como variables externas para otras aplicaciones.
+Esta tabla asegura que cada sensor y cada actuador tenga una direccion definida y que los contadores puedan exportarse como variables externas para otras aplicaciones.
 
 ## ⚡ Codigo asociado
 openplc permite usar un sketch de arduino para mostrar valores externos. en este caso se utilizo un lcd i2c para visualizar los contadores CTG, CTM y CTP. el codigo se integra dentro del entorno de openplc y se ejecuta en cada ciclo de escaneo.  
