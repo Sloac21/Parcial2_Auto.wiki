@@ -86,6 +86,8 @@ void sketch_loop()
 }
 ---
 
+
+
 ## 📑 Evidencias
 - Esquemas de conexión eléctrica.
 - Resultados de validación en fotos/capturas.
