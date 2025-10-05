@@ -1,10 +1,10 @@
 # Validación en OpenPLC
 
 ## 🔍 Introducción a OpenPLC
-En openplc se replico el mismo programa ladder desarrollado inicialmente en codesys. el objetivo era comprobar que la logica funcionara de manera equivalente en un entorno abierto y que los contadores se pudieran enlazar a variables externas para despues usarlas en otras aplicaciones.
+En openplc se replico el mismo programa ladder desarrollado inicialmente en codesys. el objetivo era comprobar que la logica funcionara de manera equivalente en un entorno abierto y que los contadores se pudieran enlazar a variables externas para despues usarlas en otras aplicaciones. Sin embargo, ya que el enfoque del codigo cambia a comparacion de codesys (Por tiempo -> Por sensores) una parte de la logica se vio modificada, haciendo uso directo de las señales enviadas por los sensores en lugar de utilizar tiempos de demora como en el programa en codesys.
 
 ## 🛠️ Diagrama ladder
-el diagrama en openplc incluye tres bloques de conteo para cada tipo de caja (grande, mediana y pequeña). cada bloque se activa con la señal de su sensor y con la condicion de que el sistema este en marcha (power). los contadores son de tipo **CTU** (count up), lo que significa que cada vez que se detecta una caja el valor del contador aumenta en uno.  
+Para adaptar la logica dentro de OpenPLC se comenzo por conectar la señal de los sensores grandes y medianos directamente a los solenoides correspondientes para que al momento en que detecten a las cajas del tamaño correcto manden la señal al actuador para empujarlas de la cinta transportadora hasta sus contenedores. Ademas, el diagrama en openplc incluye tres bloques de conteo, conectados a cada sensor, para cada tipo de caja (grande, mediana y pequeña). cada bloque se activa con la señal de su sensor y con la condicion de que el sistema este en marcha (power). los contadores son de tipo **CTU** (count up), lo que significa que cada vez que se detecta una caja el valor del contador aumenta en uno.  
 - el bloque **CTUG** se usa para las cajas grandes con el sensor G  
 - el bloque **CTUM** se usa para las cajas medianas con el sensor M  
 - el bloque **CTUP** se usa para las cajas pequeñas con el sensor P  
