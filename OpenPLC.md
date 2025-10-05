@@ -84,9 +84,8 @@ void sketch_loop()
     lcd.print(CTP);
   }
 }
----
-
-
+```
+Este codigo fue desarrollado con la ayuda de la herramienta ChatGPT, el cual modifico una version preliminar de codigo de Arduino para adaptarlo a la plataforma de OpenPLC y que funcionara correctamente. Se utilizo el siguiente prompt: I have some arduino code to show 3 variables (CTG, CTM, CTP) on the LCD display. However, I noticed that the OpenPLC arduino code window has the structure of the functions as: "sketch_loop()" but my code is just "loop()". Do I need to change this? And which other changes do I need to do to make my code work properly on the arduino extension module from OpenPLC. This is the code: #include <Wire.h> #include <LiquidCrystal_I2C.h>  LiquidCrystal_I2C lcd(0x27, 16, 2); extern int CTG; extern int CTM; extern int CTP; void setup() { lcd.init(); lcd.backlight(); lcd.clear(); lcd.setCursor(0, 0); lcd.print("Bienvenido"); delay(1000); lcd.clear(); } void loop() { lcd.clear();  lcd.setCursor(0, 0); lcd.print("G:"); lcd.print(CTG); lcd.print(" M:"); lcd.print(CTM); lcd.setCursor(0, 1); lcd.print("P:"); lcd.print(CTP); delay(10); }
 
 ## 📑 Evidencias
 - Esquemas de conexión eléctrica.
