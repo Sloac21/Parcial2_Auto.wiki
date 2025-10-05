@@ -1,17 +1,22 @@
 # 🖥️ Diseño e Implementación del HMI en CODESYS
 
 ## 🔍 Introducción al HMI
-CODESYS (Control Development System) es una plataforma de desarrollo de software para la programación de controladores industriales (PLC), basada en el estándar internacional IEC 61131-3. CODESYS es particularmente importante en el entorno de simulación de sistemas de automatización, teniendo la capacidad de desarrollar programas en distintos lenguajes sin hardware físico, permitiendo a los usuarios probar la lógica de sus dispositivos antes de involucrar algún sistema físico. Además, permite evaluar el comportamiento del sistema y tomar decisiones a partir de estos comportamientos. 
+CODESYS (Control Development System) es una plataforma de desarrollo de software para la programación de controladores industriales (PLC), basada en el estándar internacional IEC 61131-3. CODESYS es particularmente importante en el entorno de simulación de sistemas de automatización, teniendo la capacidad de desarrollar programas en distintos lenguajes sin hardware físico, permitiendo a los usuarios probar la lógica de sus dispositivos antes de involucrar algún sistema físico. Además, permite evaluar el comportamiento del sistema y tomar decisiones a partir de estos comportamientos.
+ 
 También permite diseñar modelos de visualización para interactuar directamente con la simulación e introducir interacciones con el sistema a partir de botones y switches, por medio de HMI (Human Machine Interface).
 
 ## ⚙️ Desarrollo en CODESYS
 En el desarrollo del proyecto, usamos la herramienta de CODESYS para diseñar el sistema a partir de lenguaje ladder, reemplazando la programación basada en control por sensores (como sería el sistema en físico) por una basada en control por tiempo. Para esto usamos timers y contadores, los timers para simular la demora y la detección que harían los sensores en el sistema físico, y los contadores para el conteo de las cajas por tamaño; un contador para cajas grandes, otro para medianas y otro para pequeñas, como establece la actividad.
+
 El diagrama Ladder se divide en ocho (8) líneas que en conjunto cumplen con todas las funciones que requiere el sistema. La primera línea presenta el inicio del sistema, donde la variable .Start estará vinculada al botón de inicio, y tendrá como función reiniciar las variables de los 3 solenoides y activar el relay .Power, que le dará conexión al resto del sistema. Del mismo modo, la segunda línea será para reiniciar la variable .Power por medio del botón Stop, deteniendo el sistema.
+
 Las próximas tres líneas cumplirán los eventos para cada entrada de una caja al sistema. Cada línea comprobará la entrada de una caja de distinto tamaño, y por medio de timers identificará la posición de la caja, encenderá el led asociado al tamaño de la caja, activará el respectivo solenoide para empujar la caja y activará el contador acorde para llevar cuenta de la cantidad de cajas filtradas en el sistema; contador que se encuentra en las últimas 3 líneas del sistema.
 
 ## Diseño del HMI
 Para el diseño del HMI se decidió ilustrar una interfaz de control en la esquina superior izquierda del sistema, donde se ubicarán los botones de 'Start', 'Stop' y 'Reset Count', para iniciar el sistema, detener el sistema, y reiniciar los contadores respectivamente. Estos botones simularán entradas reales dentro del modelo físico, y estarán configurados en modalidad tapper, para demostrar el uso de set/reset dentro del sistema. Debajo de esta consola se ubican 3 dip-switches para simular la entrada de las cajas en el HMI, cada uno para un tamaño distinto: encender cualquiera de estas palancas activará las líneas asignadas a los procesos de detección y sorteo de cada caja, y hará uso de temporizadores para animar el viaje de la caja dentro del sistema y la activación del solenoide correspondiente.
+
 El HMI tendrá incorporado lámparas LED para indicar distintas acciones dentro del sistema. Las lámparas verdes indicarán la detección de la caja en su respectiva salida, junto al contador visual de cuántas cajas han pasado por dicha salida; las lámparas amarillas indicarán el estado activo de los solenoides en las salidas de caja grande y mediana.
+
 Para poder asociar de mejor manera la simulación con su equivalente real, la cinta transportadora cambiará de color a rojo en estado activo, y debajo de la cinta estarán representados los espacios donde se almacena cada tipo de caja, debajo de su respectivo solenoide o al final de la cinta.
 
 ## 📑 Evidencias
