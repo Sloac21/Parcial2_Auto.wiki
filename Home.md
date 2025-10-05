@@ -34,6 +34,18 @@ En este proyecto se desarrollará un enfoque integral que abarca desde la simula
 
 ---
 
+## Explicacion preliminar de la Solucion
+
+La solución implementada por el grupo de trabajo, tanto para los entornos simulados como CODESYS (basado en tiempo) u OpenPLC (basado en sensores), así como para el prototipo físico, se basó en la clasificación de las cajas por tamaño en forma de “filtro en cascada”. Este enfoque se basa en utilizar tres sensores distintos en un orden específico para detectar las cajas, empezando por la más grande, siguiendo con la mediana y finalizando con la pequeña.
+
+Esto se logra manipulando la altura de los sensores, ubicando el primero a una altura tal que solo sea capaz de detectar las cajas de tamaño grande, y así sucesivamente. Además, el funcionamiento se complementa con solenoides (actuadores), los cuales ayudan a empujar las cajas una vez detectadas hacia sus respectivos contenedores.
+
+Este mecanismo es clave tanto para la clasificación de las cajas como para el correcto funcionamiento del sistema, ya que, según la lógica descrita anteriormente, una caja grande también sería detectada por los sensores de cajas medianas y pequeñas. Sin embargo, estos actuadores permiten retirar las cajas grandes y medianas de la cinta antes de que sean detectadas por los demás sensores de cajas más pequeñas, completando así el funcionamiento del sistema.
+
+Cabe aclarar que solo se utilizan dos solenoides, ya que, después de filtrar las cajas grandes y medianas, únicamente quedan las cajas pequeñas sobre la cinta. Por ende, estas se dejan avanzar hasta el final para caer en su contenedor correspondiente.
+
+---
+
 ## 📂 Contenido de la Wiki  
 - [Metodología y Diseño](Metodologia)  
 - [HMI en CODESYS](Codesys)  
