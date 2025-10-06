@@ -10,4 +10,4 @@ El proyecto de automatización para la clasificación de cajas en Quimpaquet S.A
 
 [3] Brad Henson, “Connecting a relay module to a microcontroller,” YouTube. Mar. 12, 2021. [Online]. Available: https://www.youtube.com/watch?v=FWvEEtrTGRQ
 
-La redaccion y ortografia de esta wiki fue revisada por la herramienta ChatGPT utilizando el siguiente prompt: Quiero que me ayudes a revisar la ortografia de la siguiente wiki: https://github.com/Sloac21/Parcial2_Auto/wiki brindame alertar sobre errores de ortografia que hayan dentro del mismo y brindame recomendaciones si crees que se debe mejorar la redaccion en algun lugar de la wiki.
+La redaccion y ortografia de esta wiki fue revisada por la herramienta ChatGPT utilizando el siguiente prompt: Quiero que me ayudes a revisar la ortografia de la siguiente wiki: https://github.com/Sloac21/Parcial2_Auto/wiki brindame alertas sobre errores de ortografia que hayan dentro del mismo y brindame recomendaciones si crees que se debe mejorar la redaccion en algun lugar de la wiki.
