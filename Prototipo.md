@@ -1,14 +1,16 @@
 # 🏗️ Prototipo Funcional / Maqueta
 
 ## Descripción General
-Para el prototipo se uso una caja de cartón donde se montaron tres sensores ubicados a diferentes alturas. Cada sensor correspondía a un tamaño de caja diferente (pequeña, mediana y grande). La idea era que al detectar una caja, el sistema decidiera automáticamente si debía empujarla o dejarla continuar por la cinta transportadora.  
+El sistema completo esta ensamblado en una caja de cartón, donde se abrieron agujeros acorde a lo necesitado para alojar las piezas del sistema.
 
-Para las cajas grandes y medianas se usaron dos solenoides conectados a los costados de la caja que al activarse empujaban la caja fuera de la banda. Para las cajas pequeñas no se usaba selonoide, simplemente se dejaba que la caja siguiera hasta el final de la banda donde caía en su contenedor.  
+La maqueta cuenta con una cinta transportadora, potenciada por una fuente externa de poder de 5 voltios (en caso de necesitar mayor amperaje al que puede proveer el Arduino) y conectada al microcontrolador a través de un relay L298N para prevenir accidentes. Cabe destacar que el L298N estará cableado a Common Ground, lo que significa que esta conectado por la misma entrada a ambos GND de la fuente y del microcontrolador. 
+
+A la caja de cartón se montaron tres sensores de infrarrojos ubicados a diferentes alturas. Cada sensor corresponde a un tamaño de caja diferente (pequeña de 1.3cm, mediana de 2.5cm y grande de 3.5cm). Estos sensores tienen como propósito identificar las cajas de cada tamaño y mandar una señal al Arduino. 
+
+Acompañado a los sensores irán 2 solenoides al costado de la caja de cartón, para que en su activación empujen los objetos fuera de la cinta transportadora en distintos puntos, específicamente cuando los sensores de caja grande y mediana sean obstruídos. Cabe destacar que estos solenoides no estan conectados directamente al microcontrolador, sino que pasa primero por un relay físico, para evitar la avería del resto de componentes en caso de haber una subida de amperaje solicitado dentro del solenoide. Dado que los solenoides piden una corriente de 12 voltios, estarán conectados a una fuente secundaria acorde a la necesidad de voltaje.
 
 ## Funcionamiento
-Cuando un sensor detecta una caja, manda la señal al OpenPLC, que activa el solenoide correspondiente y al mismo tiempo incrementa el contador en el display LCD i2c. los valores de conteo se muestran para las tres categorias de cajas (G, M, P).  
-
-El sistema se alimenta con una fuente de 12 voltios para los dos solenoides, un motor de 5 voltios que mueve la banda transportadora y el arduino que se comunica con OpenPLC para controlar la lógica general. Se usaron módulos relay single channel para manejar las cargas y un driver **L298N** para el control del motor de la banda.  
+Al activar el sistema, la banda transportadora se enciende, junto con los sensores de infrarrojos, y queda a la espera de que ingrese una caja al sistema. Cuando un sensor detecta una caja, manda la señal al OpenPLC, que activa el solenoide correspondiente y al mismo tiempo incrementa el contador en el display LCD i2c. los valores de conteo se muestran para las tres categorias de cajas ('G', 'M', 'P').
 
 ## Diagrama de conexiones generales
 | Componente           | Conexión / Alimentación         | Función en el sistema                        |
