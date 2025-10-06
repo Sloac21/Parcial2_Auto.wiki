@@ -28,5 +28,5 @@ Para poder asociar de mejor manera la simulación con su equivalente real, la ci
 <img width="400" height="616" alt="image" src="https://github.com/user-attachments/assets/d795934e-31e7-48d9-894a-581861d27c80" />
 
 ### Lógica LADDER utilizada en CODESYS.
-<img width="1868" height="843" alt="image" src="https://github.com/user-attachments/assets/2e8abade-f1c8-4824-aca6-f483c7731a03" />
-<img width="1871" height="614" alt="image" src="https://github.com/user-attachments/assets/77940046-02f9-431e-818e-a1565219e367" />
+<img width="1868" height="854" alt="image" src="https://github.com/user-attachments/assets/7008ac50-3dc0-434d-a3a1-29dc3defc1b6" />
+<img width="1868" height="875" alt="image" src="https://github.com/user-attachments/assets/e5b8128c-f417-41dd-9277-7b69acaed026" />
