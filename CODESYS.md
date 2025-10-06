@@ -19,7 +19,7 @@ El HMI tendrá incorporado lámparas LED para indicar distintas acciones dentro 
 
 Para poder asociar de mejor manera la simulación con su equivalente real, la cinta transportadora cambiará de color a rojo en estado activo, y debajo de la cinta estarán representados los espacios donde se almacena cada tipo de caja, debajo de su respectivo solenoide o al final de la cinta.
 
-##Diagrama Secuencial
+## Diagrama Secuencial
 
 | Paso | Condicion / Entrada | Accion / Salida | Descripcion |
 |------|----------------------|-----------------|--------------|
@@ -33,6 +33,9 @@ Para poder asociar de mejor manera la simulación con su equivalente real, la ci
 | **S008** | Fin de ciclo | Mostrar conteo | el valor de los contadores CTG, CTM y CTP se muestra en el lcd i2c |
 | **S009** | ResetC presionado | Reset counters | todos los contadores regresan a su valor inicial |
 | **S010** | Espera nueva caja | - | sistema listo para recibir la siguiente deteccion |
+
+<img width="523" height="962" alt="image" src="https://github.com/user-attachments/assets/b4053b2c-066f-45be-b4ce-4b7203348b6b" />
+
 
 
 ## 📑 Evidencias
