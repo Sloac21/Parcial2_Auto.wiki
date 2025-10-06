@@ -10,7 +10,7 @@ A la caja de cartón se montaron tres sensores de infrarrojos ubicados a diferen
 Acompañado a los sensores irán 2 solenoides al costado de la caja de cartón, para que en su activación empujen los objetos fuera de la cinta transportadora en distintos puntos, específicamente cuando los sensores de caja grande y mediana sean obstruídos. Cabe destacar que estos solenoides no estan conectados directamente al microcontrolador, sino que pasa primero por un relay físico, para evitar la avería del resto de componentes en caso de haber una subida de amperaje solicitado dentro del solenoide. Dado que los solenoides piden una corriente de 12 voltios, estarán conectados a una fuente secundaria acorde a la necesidad de voltaje.
 
 ## Funcionamiento
-Al activar el sistema, la banda transportadora se enciende, junto con los sensores de infrarrojos, y queda a la espera de que ingrese una caja al sistema. Cuando un sensor detecta una caja, manda la señal al OpenPLC, que activa el solenoide correspondiente y al mismo tiempo incrementa el contador en el display LCD i2c. los valores de conteo se muestran para las tres categorias de cajas ('G', 'M', 'P').
+Al activar el sistema, la banda transportadora se enciende, junto con los sensores de infrarrojos, y queda a la espera de que ingrese una caja al sistema. Cuando un sensor detecta una caja, manda la señal al, que activa el solenoide correspondiente y al mismo tiempo incrementa el contador en el display LCD i2c. los valores de conteo se muestran para las tres categorias de cajas ('G', 'M', 'P').
 
 ## Diagrama de conexiones generales
 | Componente           | Conexión / Alimentación         | Función en el sistema                        |
