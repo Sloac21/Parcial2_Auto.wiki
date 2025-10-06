@@ -32,5 +32,8 @@ Al activar el sistema, la banda transportadora se enciende, junto con los sensor
 - El conteo en el LCD se actualizaba sin retrasos notables. 
 - El sistema completo opera con distintas fuentes, de 12 voltios para los solenoides y 5 voltios para el motor, junto a la conexion del arduino con el computador.  
 
-## Resumen
+## Diagrama de Conexiones
+
+
+
 El prototipo logró representar de manera física la automatización del proceso de clasificación. Se consiguió detectar las cajas, contarlas y redirigirlas según su tamaño, integrando sensores, actuadores y controladores de forma coordinada.
