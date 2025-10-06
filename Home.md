@@ -53,4 +53,3 @@ Cabe aclarar que solo se utilizan dos solenoides, ya que, después de filtrar la
 - [Prototipo Funcional / Maqueta](Prototipo)  
 - [Resultados y Validación](Resultados)  
 - [Conclusiones](Conclusiones)  
-- [Roles y Contribuciones](Roles)  
