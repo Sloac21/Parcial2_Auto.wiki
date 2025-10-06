@@ -19,60 +19,6 @@ El HMI tendrá incorporado lámparas LED para indicar distintas acciones dentro 
 
 Para poder asociar de mejor manera la simulación con su equivalente real, la cinta transportadora cambiará de color a rojo en estado activo, y debajo de la cinta estarán representados los espacios donde se almacena cada tipo de caja, debajo de su respectivo solenoide o al final de la cinta.
 
-#🔄 Diagrama Secuencial del Proceso Automatizado
-
-El siguiente diagrama describe la secuencia de funcionamiento del sistema de clasificacion de cajas automatizado desarrollado en codesys y replicado en openplc. el control se realiza de forma secuencial por etapas temporizadas, donde cada paso activa sensores, contadores y salidas especificas segun el tamaño de la caja detectada.
-
----
-
-## 📋 tabla de pasos del proceso
-
-| Paso | Condicion / Entrada | Accion / Salida | Descripcion |
-|------|----------------------|-----------------|--------------|
-| **S001** | Start presionado | Power activado | inicializa el sistema y pone el plc en modo operativo |
-| **S002** | Sensor detecta caja | CajaStart ON | se detecta la presencia de una caja en la banda |
-| **S003** | SensorG activo | TON_SG, TON_SGSen | se identifica caja grande y se inicia temporizador de retardo |
-| **S004** | TON_SGSen Q=1 | SolG ON | se activa el selonoide para expulsar la caja grande |
-| **S005** | SensorM activo | TON_SM, TON_SMSen | se identifica caja mediana e inicia temporizador correspondiente |
-| **S006** | TON_SMSen Q=1 | SolM ON | se activa el selonoide para la caja mediana |
-| **S007** | SensorP activo | CTU_P++ | se identifica caja pequeña, se incrementa contador pero no se activa selonoide |
-| **S008** | Fin de ciclo | Mostrar conteo | el valor de los contadores CTG, CTM y CTP se muestra en el lcd i2c |
-| **S009** | ResetC presionado | Reset counters | todos los contadores regresan a su valor inicial |
-| **S010** | Espera nueva caja | - | sistema listo para recibir la siguiente deteccion |
-
----
-
-## 🔧 descripcion del flujo de operacion
-
-1. el operador presiona start y el plc activa la variable de potencia general.  
-2. cuando una caja cruza la zona de deteccion, el sensor correspondiente (G, M o P) envia la señal.  
-3. dependiendo del tamaño, se ejecuta el bloque de temporizacion (TON) asociado al tipo de caja.  
-4. los temporizadores controlan la activacion del selonoide que empuja la caja fuera de la banda.  
-5. para las cajas pequeñas no se activa ningun selonoide; simplemente son contadas al final del recorrido.  
-6. cada evento de clasificacion aumenta el contador (CTU_G, CTU_M o CTU_P).  
-7. los valores son enviados a las variables externas y mostrados en pantalla lcd.  
-8. el sistema se mantiene en espera hasta recibir una nueva deteccion.
-
----
-
-## 🧩 representacion secuencial simplificada
-
-[S001] Start presionado 
-        ↓
-[S002] Deteccion de caja
-        ↓
- ┌───────────────┬───────────────┬───────────────┐
- │ Caja grande   │ Caja mediana  │ Caja pequeña  │
- │ TON_SG activo │ TON_SM activo │ CTU_P++       │
- │ SolG ON       │ SolM ON       │ Sin solenoide │
- │ CTU_G++       │ CTU_M++       │ CTU_P++       │
- └───────────────┴───────────────┴───────────────┘
-        ↓
-[S008] Mostrar conteo en LCD
-        ↓
-[S010] Esperar nueva caja
-
-
 ## 📑 Evidencias
 
 ### Visualización del sistema en CODESYS.
