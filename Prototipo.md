@@ -12,7 +12,7 @@ Acompañado a los sensores irán 2 solenoides al costado de la caja de cartón, 
 ## Funcionamiento
 Al activar el sistema, la banda transportadora se enciende, junto con los sensores de infrarrojos, y queda a la espera de que ingrese una caja al sistema. Cuando un sensor detecta una caja, manda la señal al Arduino, que activa el solenoide correspondiente y al mismo tiempo incrementa el contador correspondiente, que a su vez se verá en el display LCD i2c. los valores de conteo se muestran para las tres categorias de cajas ('G', 'M', 'P').
 
-## Diagrama de conexiones generales
+## Tabla de conexiones generales
 | Componente           | Conexión / Alimentación         | Función en el sistema                        |
 |----------------------|----------------------------------|----------------------------------------------|
 | Sensor G             | Entrada Digital %IX0.1           | Detecta cajas grandes.                        |
