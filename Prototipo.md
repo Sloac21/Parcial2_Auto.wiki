@@ -1,4 +1,4 @@
-# 🏗️ Prototipo Funcional / Maqueta
+![alt](url)# 🏗️ Prototipo Funcional / Maqueta
 
 ## Descripción General
 El sistema completo esta ensamblado en una caja de cartón, donde se abrieron agujeros acorde a lo necesitado para alojar las piezas del sistema.
@@ -34,6 +34,6 @@ Al activar el sistema, la banda transportadora se enciende, junto con los sensor
 
 ## Diagrama de Conexiones
 
-<img width="4400" height="2167" alt="Picture1" src="https://github.com/user-attachments/assets/5622f3fb-f300-40fa-86c6-fbe5d25181c0" />
+<img width="4400" height="1167" alt="Picture1" src="https://github.com/user-attachments/assets/5622f3fb-f300-40fa-86c6-fbe5d25181c0" />
 
 El prototipo logró representar de manera física la automatización del proceso de clasificación. Se consiguió detectar las cajas, contarlas y redirigirlas según su tamaño, integrando sensores, actuadores y controladores de forma coordinada.
