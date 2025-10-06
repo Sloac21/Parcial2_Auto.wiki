@@ -34,7 +34,7 @@ En este proyecto se desarrollará un enfoque integral que abarca desde la simula
 
 ---
 
-## Explicacion preliminar de la Solucion
+## Explicación preliminar de la solución
 
 La solución implementada por el grupo de trabajo, tanto para los entornos simulados como CODESYS (basado en tiempo) u OpenPLC (basado en sensores), así como para el prototipo físico, se basó en la clasificación de las cajas por tamaño en forma de “filtro en cascada”. Este enfoque se basa en utilizar tres sensores distintos en un orden específico para detectar las cajas, empezando por la más grande, siguiendo con la mediana y finalizando con la pequeña.
 
