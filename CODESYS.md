@@ -19,6 +19,22 @@ El HMI tendrá incorporado lámparas LED para indicar distintas acciones dentro 
 
 Para poder asociar de mejor manera la simulación con su equivalente real, la cinta transportadora cambiará de color a rojo en estado activo, y debajo de la cinta estarán representados los espacios donde se almacena cada tipo de caja, debajo de su respectivo solenoide o al final de la cinta.
 
+##Diagrama Secuencial
+
+| Paso | Condicion / Entrada | Accion / Salida | Descripcion |
+|------|----------------------|-----------------|--------------|
+| **S001** | Start presionado | Power activado | inicializa el sistema y pone el plc en modo operativo |
+| **S002** | Sensor detecta caja | CajaStart ON | se detecta la presencia de una caja en la banda |
+| **S003** | SensorG activo | TON_SG, TON_SGSen | se identifica caja grande y se inicia temporizador de retardo |
+| **S004** | TON_SGSen Q=1 | SolG ON | se activa el selonoide para expulsar la caja grande |
+| **S005** | SensorM activo | TON_SM, TON_SMSen | se identifica caja mediana e inicia temporizador correspondiente |
+| **S006** | TON_SMSen Q=1 | SolM ON | se activa el selonoide para la caja mediana |
+| **S007** | SensorP activo | CTU_P++ | se identifica caja pequeña, se incrementa contador pero no se activa selonoide |
+| **S008** | Fin de ciclo | Mostrar conteo | el valor de los contadores CTG, CTM y CTP se muestra en el lcd i2c |
+| **S009** | ResetC presionado | Reset counters | todos los contadores regresan a su valor inicial |
+| **S010** | Espera nueva caja | - | sistema listo para recibir la siguiente deteccion |
+
+
 ## 📑 Evidencias
 
 ### Visualización del sistema en CODESYS.
