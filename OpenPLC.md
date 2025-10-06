@@ -90,5 +90,5 @@ Este codigo fue desarrollado con la ayuda de la herramienta ChatGPT, el cual mod
 ## 📑 Evidencias
 -Ladder Openplc
 <img width="1058" height="499" alt="image" src="https://github.com/user-attachments/assets/5db44499-6cef-4f59-8a16-ebbef4497bcf" />
-- Tabla conexiones
+-Tabla conexiones
 <img width="601" height="452" alt="image" src="https://github.com/user-attachments/assets/d23488c1-6bc8-423b-9f61-5ebe3556e6b1" />
