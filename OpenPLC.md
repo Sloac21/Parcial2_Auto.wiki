@@ -24,7 +24,7 @@ las variables configuradas en openplc permiten relacionar las entradas y salidas
 | 6  | SensorG   | Local   | BOOL | %IX0.1    | -             | sensor para cajas grandes                |
 | 7  | SensorM   | Local   | BOOL | %IX0.2    | -             | sensor para cajas medianas               |
 | 8  | SensorP   | Local   | BOOL | %IX0.3    | -             | sensor para cajas pequeñas               |
-| 9  | ResetC    | Local   | BOOL | -         | -             | reset de contadores                      |
+| 9  | ResetC    | Local   | BOOL | %IX0.4    | -             | reset de contadores                      |
 | 10 | SolG      | Local   | BOOL | %QX0.1    | -             | salida asociada a cajas grandes          |
 | 11 | SolM      | Local   | BOOL | %QX0.2    | -             | salida asociada a cajas medianas         |
 | 12 | CTG       | External| INT  | -         | -             | valor de conteo cajas grandes (externo)  |
