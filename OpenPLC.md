@@ -35,7 +35,7 @@ las variables configuradas en openplc permiten relacionar las entradas y salidas
 Esta tabla asegura que cada sensor y cada actuador tenga una direccion definida y que los contadores puedan exportarse como variables externas para otras aplicaciones.
 
 ## ⚡ Codigo asociado
-openplc permite usar un sketch de arduino para mostrar valores externos. en este caso se utilizo un lcd i2c para visualizar los contadores CTG, CTM y CTP. el codigo se integra dentro del entorno de openplc y se ejecuta en cada ciclo de escaneo.  
+Openplc permite usar una extencion de arduino para escribir codigo directamente para esta plataforma. En este caso se utilizo un lcd i2c para visualizar los contadores CTG, CTM y CTP. El codigo se integra dentro del entorno de openplc y se ejecuta en cada ciclo de escaneo (500ms) escribiendo cada uno de los valores correspondientes al conteo del numero total de cada tipo de caja, obteniendo este valor desde las variables CTG, CTM y CTP. 
 
 ```cpp
 #include <Wire.h>
